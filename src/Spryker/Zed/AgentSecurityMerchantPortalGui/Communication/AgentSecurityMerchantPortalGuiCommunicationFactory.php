@@ -14,6 +14,8 @@ use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Authenticator\Agent
 use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Badge\MultiFactorAuthBadge;
 use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Builder\OptionsBuilder;
 use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Builder\OptionsBuilderInterface;
+use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Canceller\PendingMultiFactorAuthCanceller;
+use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Canceller\PendingMultiFactorAuthCancellerInterface;
 use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Checker\SymfonyVersionChecker;
 use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Checker\SymfonyVersionCheckerInterface;
 use Spryker\Zed\AgentSecurityMerchantPortalGui\Communication\Expander\MerchantUserCriteriaExpander;
@@ -221,6 +223,14 @@ class AgentSecurityMerchantPortalGuiCommunicationFactory extends AbstractCommuni
     public function getSessionClient(): AgentSecurityMerchantPortalGuiToSessionClientInterface
     {
         return $this->getProvidedDependency(AgentSecurityMerchantPortalGuiDependencyProvider::CLIENT_SESSION);
+    }
+
+    public function createPendingMultiFactorAuthCanceller(): PendingMultiFactorAuthCancellerInterface
+    {
+        return new PendingMultiFactorAuthCanceller(
+            $this->getTokenStorageService(),
+            $this->getSessionClient(),
+        );
     }
 
     public function getZedUiFactory(): ZedUiFactoryInterface

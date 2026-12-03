@@ -20,6 +20,8 @@ class LoginController extends AbstractController
      */
     public function indexAction(Request $request)
     {
+        $this->getFactory()->createPendingMultiFactorAuthCanceller()->cancelPendingMultiFactorAuth();
+
         if ($this->getFactory()->getSecurityFacade()->isUserLoggedIn()) {
             return $this->redirectResponse(
                 $this->getFactory()->getConfig()->getUrlDefaultTarget(),
